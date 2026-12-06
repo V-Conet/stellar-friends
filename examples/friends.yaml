@@ -30,14 +30,3 @@
     - 失联
     - status:403
 
-- title: 钟意博客
-  url: https://log.cns.red/
-  description: "感谢你的阅读."
-  icon: https://upyun.thatcdn.cn/hexo/stellar/image/favicon.webp
-  snapshot: https://upyun.thatcdn.cn/hexo/stellar/image/shot.webp!screenshot
-  feed: https://log.cns.red/atom.xml
-  issue_number: 122
-  labels:
-    - 失联
-    - 社区先锋
-    - 老友

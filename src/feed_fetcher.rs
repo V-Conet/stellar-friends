@@ -82,7 +82,8 @@ fn entry_to_post(entry: Entry) -> Option<Post> {
     let published = entry
         .published
         .or_else(|| entry.updated)
-        .map(|dt| dt.format("%Y-%m-%d %H:%M").to_string())
+        // .map(|dt| dt.format("%Y-%m-%d %H:%M").to_string())
+        .map(|dt| dt.strftime("%Y-%m-%d %H:%M").to_string())
         .unwrap_or_else(|| "1970-01-01 00:00".to_string());
 
     if title.is_empty() || link.is_empty() {

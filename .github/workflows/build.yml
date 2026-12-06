@@ -1,0 +1,46 @@
+name: CI Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+
+      - name: Build (release)
+        run: cargo build --release --target x86_64-unknown-linux-musl
+
+      # Formal release on tag push
+      - name: Upload Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          prerelease: false
+          files: target/x86_64-unknown-linux-musl/release/stellar-friends
+
+      # Continuously update the same prerelease
+      - name: Upload Pre-Release
+        if: github.ref_type != 'tag' && github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ci
+          name: CI Build
+          prerelease: true
+          make_latest: false
+          files: target/x86_64-unknown-linux-musl/release/stellar-friends
